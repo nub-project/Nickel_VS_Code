@@ -170,6 +170,9 @@
                   "name": "variable.other.nl"
                 }
               }
+            },
+            {
+              "include": "#names"
             }
           ]
         },
