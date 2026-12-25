@@ -1,0 +1,356 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Nickel",
+  "scopeName": "source.nl",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#import"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#calls"
+    },
+    {
+      "include": "#names"
+    },
+    {
+      "include": "#braces"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.nl",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.nl",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": []
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.nl",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nl",
+              "match": "\\\\(?:[ntr0\\\\\"']|u\\{[0-9A-Fa-f]{1,6}\\})"
+            },
+            {
+              "name": "invalid.illegal.escape.nl",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.nl",
+          "begin": "'",
+          "end": "'|$",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nl",
+              "match": "\\\\(?:[ntr0\\\\\"']|u\\{[0-9A-Fa-f]{1,6}\\})"
+            },
+            {
+              "name": "invalid.illegal.escape.nl",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.template.nl",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nl",
+              "match": "\\\\(?:[ntr0\\\\`$]|u\\{[0-9A-Fa-f]{1,6}\\})"
+            },
+            {
+              "name": "invalid.illegal.escape.nl",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.embedded.line.nl",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.begin.nl"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.template-expression.end.nl"
+                }
+              },
+              "patterns": [
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])0x[0-9A-Fa-f]+"
+        },
+        {
+          "name": "constant.numeric.binary.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])0b[01]+"
+        },
+        {
+          "name": "constant.numeric.float.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])[0-9]+\\.[0-9]+"
+        },
+        {
+          "name": "constant.numeric.integer.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])[0-9]+"
+        }
+      ]
+    },
+    "import": {
+      "begin": "^\\s*(import)(?![\\w[^\\x00-\\x7F]])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.nl"
+        }
+      },
+      "end": ";",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "match": "((?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*)\\s+(as)\\s+((?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*)",
+              "captures": {
+                "1": {
+                  "name": "variable.other.nl"
+                },
+                "2": {
+                  "name": "keyword.control.as.nl"
+                },
+                "3": {
+                  "name": "variable.other.nl"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "keyword.control.from.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:from)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "include": "#strings"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "^\\s*(test)(?=\\s*\")",
+          "captures": {
+            "1": {
+              "name": "keyword.control.test.nl"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w[^\\x00-\\x7F]])(func)\\s+((?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.nl"
+            },
+            "2": {
+              "name": "entity.name.function.nl"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w[^\\x00-\\x7F]])(class|struct|interface|enum)\\s+((?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.nl"
+            },
+            "2": {
+              "name": "entity.name.type.nl"
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w[^\\x00-\\x7F]])(new|extends|implements)\\s+((?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.nl"
+            },
+            "2": {
+              "name": "entity.name.type.nl"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:if|elif|else|while|for|in|break|continue|return|switch|case|default|try|catch|finally|throw)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "keyword.control.import.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:import|export)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "storage.type.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:func|class|struct|interface|enum|constructor|var)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "storage.modifier.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:public|private|protected|static|final|abstract|override|const|extern)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "keyword.other.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:new|extends|implements)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "storage.type.primitive.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:int|float|bool|string|char|void)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "variable.language.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:this|super)(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "constant.language.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:true|false|null)(?![\\w[^\\x00-\\x7F]])"
+        }
+      ]
+    },
+    "calls": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.nl",
+          "match": "(?<![.])(?<![\\w[^\\x00-\\x7F]])(?:print|input|toString|toInt|toFloat|gc|memoryUsed|substring|indexOf|repeat|toUpper|toLower|contains|startsWith|endsWith|trim|replace|split|join|charFromCodePoint|assert|assertEqual|assertNotEqual|fail)(?![\\w[^\\x00-\\x7F]])(?=\\s*(?:<[\\w\\s,<>\\[\\]?]*>)?\\()"
+        },
+        {
+          "name": "entity.name.function.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*(?=\\s*(?:<[\\w\\s,<>\\[\\]?]*>)?\\()"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "name": "constant.other.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])\\p{Lu}[\\p{Lu}0-9_]+(?![\\w[^\\x00-\\x7F]])"
+        },
+        {
+          "name": "entity.name.type.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])\\p{Lu}[\\w[^\\x00-\\x7F]]*"
+        },
+        {
+          "name": "variable.other.nl",
+          "match": "(?<![\\w[^\\x00-\\x7F]])(?:[A-Za-z_]|[^\\x00-\\x7F])[\\w[^\\x00-\\x7F]]*"
+        }
+      ]
+    },
+    "braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "storage.type.function.arrow.nl",
+          "match": "->|=>"
+        },
+        {
+          "name": "keyword.operator.null-safe.nl",
+          "match": "\\?\\?|\\?\\.|\\?"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.nl",
+          "match": "<<=|>>=|[+\\-*/&|^]="
+        },
+        {
+          "name": "keyword.operator.comparison.nl",
+          "match": "==|!=|<=|>="
+        },
+        {
+          "name": "keyword.operator.increment.nl",
+          "match": "\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.logical.nl",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.bitwise.nl",
+          "match": "<<|>>|[&|^~]"
+        },
+        {
+          "name": "keyword.operator.comparison.nl",
+          "match": "[<>]"
+        },
+        {
+          "name": "keyword.operator.assignment.nl",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.nl",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "punctuation.terminator.nl",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.nl",
+          "match": "[,.:]"
+        }
+      ]
+    }
+  }
+}
