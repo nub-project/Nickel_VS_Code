@@ -2,7 +2,7 @@
   "name": "nickel-lang",
   "displayName": "Nickel",
   "description": "Highlighting, snippets, errors, hover, go to definition and formatting for the Nickel programming language (.nl)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "NikitaBerezhnyj",
   "license": "MIT",
   "repository": {
