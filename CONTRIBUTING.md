@@ -8,10 +8,11 @@ Open the folder in VS Code and run the extension host:
 code --extensionDevelopmentPath="$PWD" path/to/some.nl
 ```
 
-There is nothing to build. Reload the window after a change. **Developer: Inspect Editor Tokens and Scopes** shows how a token is highlighted.
+Run `npm ci` once; there is nothing to build. Reload the window after a change. **Developer: Inspect Editor Tokens and Scopes** shows how a token is highlighted.
 
 ## Where things are
 
+- `extension.js` — starts `nickel lsp`; everything about the language itself lives in the compiler
 - `syntaxes/nickel.tmLanguage.json` — highlighting
 - `snippets/nickel.json` — snippets
 - `language-configuration.json` — comments and brackets
@@ -22,4 +23,4 @@ The compiler is the source of truth: keywords are in `src/lexer.cpp` and the gra
 
 ## Commits and issues
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/), subject line only. Report bugs and suggestions in [GitHub issues](https://github.com/nub-project/NikLang_Language_Support_for_VS_Code/issues), vulnerabilities as described in [SECURITY.md](SECURITY.md).
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/), subject line only. Report bugs and suggestions in [GitHub issues](https://github.com/nub-project/Nickel_VS_Code/issues), vulnerabilities as described in [SECURITY.md](SECURITY.md).
