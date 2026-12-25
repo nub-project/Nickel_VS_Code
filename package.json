@@ -1,37 +1,50 @@
 {
-  "name": "niklang-extantion",
-  "displayName": "NikLang Extantion",
-  "description": "NikLang Programming Language",
-  "version": "0.0.1",
+  "name": "nickel-lang",
+  "displayName": "Nickel",
+  "description": "Syntax highlighting and snippets for the Nickel programming language (.nl)",
+  "version": "1.0.0",
+  "publisher": "NikitaBerezhnyj",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nub-project/Nickel_VS_Code.git"
+  },
+  "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.83.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Snippets"
   ],
   "contributes": {
     "languages": [
       {
-        "id": "NikLang",
+        "id": "nl",
         "aliases": [
-          "NikLang",
-          "NikLang"
+          "Nickel"
         ],
         "extensions": [
           ".nl"
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "icon-nl.png",
-          "dark": "icon-nl.png"
+          "light": "assets/icon.png",
+          "dark": "assets/icon.png"
         }
       }
     ],
     "grammars": [
       {
-        "language": "NikLang",
+        "language": "nl",
         "scopeName": "source.nl",
-        "path": "./syntaxes/NikLang.tmLanguage.json"
+        "path": "./syntaxes/nickel.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "nl",
+        "path": "./snippets/nickel.json"
       }
     ]
   }
