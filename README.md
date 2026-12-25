@@ -31,11 +31,10 @@ There is no language server yet, so no completion of names and no error messages
 
 ## Install
 
-Build the package and install it (Node.js is required):
+Download the `.vsix` file from the [releases page](https://github.com/nub-project/NikLang_Language_Support_for_VS_Code/releases) and install it:
 
 ```sh
-npx @vscode/vsce package
-code --install-extension nickel-lang-1.0.0.vsix
+code --install-extension nickel-lang-v1.0.0-universal.vsix
 ```
 
 ## License and contributing
