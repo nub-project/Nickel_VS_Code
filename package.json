@@ -1,8 +1,8 @@
 {
   "name": "nickel-lang",
   "displayName": "Nickel",
-  "description": "Syntax highlighting and snippets for the Nickel programming language (.nl)",
-  "version": "1.0.0",
+  "description": "Highlighting, snippets, errors, hover, go to definition and formatting for the Nickel programming language (.nl)",
+  "version": "1.1.0",
   "publisher": "NikitaBerezhnyj",
   "license": "MIT",
   "repository": {
@@ -46,6 +46,26 @@
         "language": "nl",
         "path": "./snippets/nickel.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Nickel",
+      "properties": {
+        "nickel.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Path to the `nickel` executable. Empty means `nickel` from `PATH`. Reload the window after a change."
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
   }
 }

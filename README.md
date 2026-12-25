@@ -4,11 +4,22 @@
   <img src="assets/icon.png" alt="Nickel icon" width="160">
 </p>
 
-Syntax highlighting and snippets for [Nickel](https://github.com/nub-project/Nickel), a statically typed, compiled programming language with a garbage collector. The extension works with `.nl` files and follows Nickel 1.0.
+Syntax highlighting and snippets for [Nickel](https://github.com/nub-project/Nickel), a statically typed, compiled programming language with a garbage collector. The extension works with `.nl` files and follows Nickel 1.1.
 
 It is not related to the Nickel configuration language by Tweag.
 
 ## Features
+
+With Nickel 1.1.0 or later installed, the extension starts `nickel lsp` and gives you:
+
+- errors as you type, the same ones the compiler reports;
+- types and signatures on hover;
+- go to definition, also across files;
+- formatting, the same as `nickel format`.
+
+It runs `nickel` from `PATH`; set `nickel.path` if it is somewhere else. There is no completion yet.
+
+Without the compiler you still get:
 
 - Highlighting for keywords, types, declarations, calls, numbers, comments, strings, chars and template literals with `${}` expressions.
 - Comment toggling, bracket matching and auto-closing pairs.
@@ -27,14 +38,12 @@ It is not related to the Nickel configuration language by Tweag.
 | `import` | import from a module |
 | `test` | test block for `*.test.nl` files |
 
-There is no language server yet, so no completion of names and no error messages in the editor. Use `nickel file.nl --check` for errors and `nickel format` for formatting.
-
 ## Install
 
-Download the `.vsix` file from the [releases page](https://github.com/nub-project/NikLang_Language_Support_for_VS_Code/releases) and install it:
+Download the `.vsix` file from the [releases page](https://github.com/nub-project/Nickel_VS_Code/releases) and install it:
 
 ```sh
-code --install-extension nickel-lang-v1.0.0-universal.vsix
+code --install-extension nickel-lang-v1.1.0-universal.vsix
 ```
 
 ## License and contributing
